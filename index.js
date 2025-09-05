@@ -4,7 +4,7 @@ import connectDb from "./database/db.js";
 //importing routes
 import userRoutes from "./routes/user.js";
 import courseRoutes from "./routes/Courses.js";
-import adminRoutes from "./routes/admin.js";
+import adminRoutes from "./routes/Admin.js";
 import Razorpay from "razorpay";
 import cors from "cors";
 dotenv.config();
@@ -20,7 +20,6 @@ app.use(cors());
 app.use(express.urlencoded({ extended: true }));
 const port = process.env.PORT || 8080;
 
-connectDb();
 app.get("/", (req, res) => {
   res.send("Hello World");
 });
@@ -32,4 +31,6 @@ app.use("/api", adminRoutes);
 
 app.listen(port, () => {
   console.log(`Server is running on port http://localhost:${port}`);
+  connectDb();
+
 });
